@@ -1,0 +1,157 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>EasyPay</title>
+
+    <link rel="stylesheet" href="{% static 'assets1/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets1/css/jquery-ui.css' %}">
+    <link rel="stylesheet" href="{% static 'assets1/css/style.css' %}">
+{#    bank account icon#}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+{#    submit icon#}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+{#    Logout#}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+{#    image <span class="material-symbols-outlined">add_a_photo</span>#}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+
+
+{#    dahsboard#}
+{#    <span class="material-symbols-outlined">#}
+{#space_dashboard#}
+{#</span>#}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+
+{#    <span class="material-symbols-outlined">#}
+{#paid#}
+{#</span>#}
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,1,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@40,500,1,0" />
+
+</head>
+
+<body>
+
+    <!-- header-section start -->
+    <header class="header-section body-collapse">
+        <div class="overlay">
+            <div class="container-fruid">
+                <div class="row d-flex header-area">
+                    <div class="sidebar-wrapper">
+                        <div class="close-btn">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <div class="sidebar-logo">
+                          <a href="{% url 'core:index' %}"><img src="{% static 'assets/images/logo2.png' %}" alt="logo" style="width:500px"></a>
+                        </div>
+                        <ul>
+                            <li>
+                                <a href="{% url 'account:dashboard' %}"><span class="material-symbols-outlined">
+account_balance_wallet
+</span> Dashboard
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'core:transactions' %}">
+                                     <span class="material-symbols-outlined">paid</span>Transactions
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'core:search-account' %}">
+                                    <span class="material-symbols-outlined">
+payments
+</span>Pay
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'core:request-search-account' %}">
+                                    <span class="material-symbols-outlined">
+request_quote
+</span>
+                                   Receive
+                                </a>
+                            </li>
+                              <li>
+                                <a href="{% url 'core:save_contact' %}">
+                                    <span class="material-symbols-outlined">
+person
+</span> Add Contacts
+                                </a>
+                            </li>
+
+                        </ul>
+                        <ul class="bottom-item">
+                            <li class="active">
+
+                              <a href="{% url 'account:account' %}">
+                                <span class="material-symbols-outlined">
+person
+</span>Account
+                            </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'core:support_page' %}">
+                                    <span class="material-symbols-outlined">
+support_agent
+</span>
+                                  Support
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'userauths:sign-out' %}">
+                                    <span class="material-symbols-outlined">
+cancel
+</span>
+                                   Quit
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- alert message start -->
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{message.tags}}">
+                <strong>{{message}}</strong>
+            </div>
+            {% endfor %}
+        {% endif %}
+        <script>
+            setTimeout (() => {
+                $(".alert").alert("close");
+            }, 4000)
+        </script>
+
+        <!-- alert message end -->
+
+
+    </header>
+    <!-- header-section end -->
+{% block content %}
+
+{% endblock content %}
+    <!--==================================================================-->
+    <script src="{% static 'assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+
+</html>
